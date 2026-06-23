@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo
+    container_name: pixelmania-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: qwerty
+
+  redis:
+    image: redis
+    container_name: pixelmania-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+volumes:
+  redis-data:
+  mongo-data:

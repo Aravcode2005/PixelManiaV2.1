@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%=pageTitle%></title>
+  <link href="/css/scene.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+  .pixel-loader{position:fixed;inset:0;z-index:99999;background:#070b15;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease;}
+  .pixel-loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .pl-inner{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .pl-sprite{display:flex;gap:6px;}
+  .pl-sprite span{width:10px;height:10px;animation:plBounce .9s ease-in-out infinite;}
+  .pl-sprite span:nth-child(1){background:#ff6e6e;box-shadow:0 0 8px #ff6e6e;animation-delay:0s;}
+  .pl-sprite span:nth-child(2){background:#ffb86c;box-shadow:0 0 8px #ffb86c;animation-delay:.12s;}
+  .pl-sprite span:nth-child(3){background:#6cc0ff;box-shadow:0 0 8px #6cc0ff;animation-delay:.24s;}
+  .pl-sprite span:nth-child(4){background:#ff77d3;box-shadow:0 0 8px #ff77d3;animation-delay:.36s;}
+  @keyframes plBounce{0%,60%,100%{transform:translateY(0);opacity:.6;}30%{transform:translateY(-14px);opacity:1;}}
+  .pl-bar{width:160px;height:8px;background:#10223f;border:2px solid #ff6e6e;overflow:hidden;}
+  .pl-bar-fill{height:100%;width:0%;background:repeating-linear-gradient(90deg,#ff6e6e 0,#ff6e6e 4px,#ffb86c 4px,#ffb86c 8px);animation:plFill 1.3s ease-in-out infinite;}
+  @keyframes plFill{0%{width:0%;}50%{width:100%;}100%{width:0%;}}
+  .pl-text{font-family:'Press Start 2P',monospace;font-size:8px;color:#eef4ff;letter-spacing:2px;text-shadow:0 0 8px rgba(255,110,110,.6);image-rendering:pixelated;}
+  .pl-dots{animation:plBlink 1s steps(1) infinite;}
+  @keyframes plBlink{50%{opacity:0;}}
+  </style>
+</head>
+<body>
+<div class="pixel-loader" id="pixelLoader">
+  <div class="pl-inner">
+    <div class="pl-sprite"><span></span><span></span><span></span><span></span></div>
+    <div class="pl-bar"><div class="pl-bar-fill"></div></div>
+    <div class="pl-text">RECALIBRATING<span class="pl-dots">...</span></div>
+  </div>
+</div>
+<div class="message">
+<p>Some Error occured we are trying to fix it,we are sorry for the inconvinience caused</p>
+</div>
+<script>
+  window.addEventListener('load', function () {
+    var l = document.getElementById('pixelLoader');
+    if (!l) return;
+    setTimeout(function () {
+      l.classList.add('hide');
+      setTimeout(function () { l.remove(); }, 600);
+    }, 350);
+  });
+</script>
+</body>
+</html>

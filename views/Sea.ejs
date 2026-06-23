@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%=pageTitle%></title>
+<link href="/css/scene.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+.pixel-loader{position:fixed;inset:0;z-index:99999;background:#070b15;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease;}
+.pixel-loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.pl-inner{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.pl-sprite{display:flex;gap:6px;}
+.pl-sprite span{width:10px;height:10px;animation:plBounce .9s ease-in-out infinite;}
+.pl-sprite span:nth-child(1){background:#6cc0ff;box-shadow:0 0 8px #6cc0ff;animation-delay:0s;}
+.pl-sprite span:nth-child(2){background:#88c8ff;box-shadow:0 0 8px #88c8ff;animation-delay:.12s;}
+.pl-sprite span:nth-child(3){background:#7ec6ff;box-shadow:0 0 8px #7ec6ff;animation-delay:.24s;}
+.pl-sprite span:nth-child(4){background:#8f7cff;box-shadow:0 0 8px #8f7cff;animation-delay:.36s;}
+@keyframes plBounce{0%,60%,100%{transform:translateY(0);opacity:.6;}30%{transform:translateY(-14px);opacity:1;}}
+.pl-bar{width:160px;height:8px;background:#10223f;border:2px solid #6cc0ff;overflow:hidden;}
+.pl-bar-fill{height:100%;width:0%;background:repeating-linear-gradient(90deg,#6cc0ff 0,#6cc0ff 4px,#88c8ff 4px,#88c8ff 8px);animation:plFill 1.3s ease-in-out infinite;}
+@keyframes plFill{0%{width:0%;}50%{width:100%;}100%{width:0%;}}
+.pl-text{font-family:'Press Start 2P',monospace;font-size:8px;color:#eef4ff;letter-spacing:2px;text-shadow:0 0 8px rgba(108,192,255,.6);image-rendering:pixelated;}
+.pl-dots{animation:plBlink 1s steps(1) infinite;}
+@keyframes plBlink{50%{opacity:0;}}
+</style>
+</head>
+<body>
+  <div class="pixel-loader" id="pixelLoader">
+    <div class="pl-inner">
+      <div class="pl-sprite"><span></span><span></span><span></span><span></span></div>
+      <div class="pl-bar"><div class="pl-bar-fill"></div></div>
+      <div class="pl-text">DIVING DEEP...</div>
+    </div>
+  </div>
+  <div class="page-shell">
+    <header class="navbar">
+      <div class="brand">Sea of Echoes</div>
+      <div class="status-badge">Abyssal Wave</div>
+    </header>
+    <section class="canvas-shell">
+      <div class="canvas-overlay"></div>
+      <canvas id="gameCanvas">gameCanvas</canvas>
+      <div class="info-block">
+        <p><strong>Sea Mode:</strong> Discover drifting relics and glowing currents.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="/players.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var l = document.getElementById('pixelLoader');
+      if (!l) return;
+      setTimeout(function () {
+        l.classList.add('hide');
+        setTimeout(function () { l.remove(); }, 600);
+      }, 350);
+    });
+  </script>
+</body>
+</html>
+</html>
